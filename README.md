@@ -1,64 +1,34 @@
-# AWS High Availability Moodle Learning Management System
+# Scalable Moodle LMS on AWS
 
-## 📌 Project Overview
+A highly available and scalable Moodle 4.5 deployment on AWS, built as a class project.
 
-This project demonstrates the design and implementation of a scalable and highly available Moodle Learning Management System (LMS) infrastructure using Amazon Web Services (AWS).
+![Architecture](docs/architecture.png)
 
-The project focuses on AWS networking, compute, database, storage, load balancing, and security services.
+## Services used
+VPC, EC2, Application Load Balancer, Auto Scaling, RDS MySQL, EFS, ElastiCache (Redis), Route 53, ACM
 
-## 🎯 Project Objectives
+## How it works
+- Users reach the Application Load Balancer (public subnets)
+- Moodle servers run in private subnets across 2 Availability Zones with Auto Scaling
+- EFS stores shared files, RDS stores the database, Redis stores sessions
+- Security groups allow traffic only from the previous layer
 
-- Build a cloud infrastructure using Amazon VPC.
-- Configure public and private subnets.
-- Implement network security using Security Groups.
-- Understand high availability and scalability.
-- Configure database and shared storage services.
-- Gain hands-on experience with AWS infrastructure.
+## Build steps
+### 1. Network
+![VPC](screenshots/01-vpc.png)
 
-## ☁️ AWS Services Used
+### 2. Security groups
+![Security groups](screenshots/02-security-groups.png)
 
-- Amazon VPC
-- Public and Private Subnets
-- Internet Gateway
-- NAT Gateway
-- Amazon EC2
-- Application Load Balancer
-- Auto Scaling
-- Amazon RDS MySQL
-- Amazon EFS
-- Amazon ElastiCache
-- AWS IAM
-- AWS Certificate Manager
+(continue the same way: RDS, EFS, Redis, AMI, ALB, Auto Scaling, failover test, domain and HTTPS)
 
-## 🏗️ Architecture
+## Failover test
+Terminated one server while using the site. The site stayed up and Auto Scaling launched a replacement.
 
-The infrastructure is designed using a VPC with public and private subnets across Availability Zones.
+## Problems I faced and fixes
+- Ubuntu 26.04 had PHP 8.5, which Moodle 4.5 does not support, so I used Ubuntu 24.04
+- CloudFront was blocked by AWS account verification, so the ALB is the entry point
+- Moodle used http links behind HTTPS, which is a known improvement for later
 
-Public-facing components handle incoming traffic, while application and database resources are placed in private subnets for better security.
-
-## 🔐 Security Implementation
-
-- Configured Security Groups.
-- Restricted database access.
-- Separated application and database networking.
-- Used private subnets for internal resources.
-
-## 🛠️ Implementation
-
-The AWS infrastructure was created and configured using the AWS Management Console.
-
-## 📚 Learning Outcomes
-
-- Practical understanding of AWS cloud infrastructure.
-- Hands-on experience with VPC and networking.
-- Understanding of load balancing and Auto Scaling.
-- Database and shared storage configuration.
-- Cloud security and resource management.
-
-## 📊 Project Status
-
-AWS infrastructure implementation completed.
-
-## 👨‍💻 Author
-
-BCA Graduate | Cloud Computing & DevOps Learner
+## Future improvements
+CloudFront + WAF, Terraform, Aurora, CI/CD
