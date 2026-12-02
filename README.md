@@ -1,8 +1,4 @@
-AWS High Availability Moodle Learning Management System
-
-A highly available and scalable Moodle 4.5 deployment on AWS, built as a class project.
-
-![Architecture](docs/architecture.png)
+### AWS High Availability Moodle Learning Management System
 
 ## Services used
 VPC, EC2, Application Load Balancer, Auto Scaling, RDS MySQL, EFS, ElastiCache (Redis), Route 53, ACM
