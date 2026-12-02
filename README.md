@@ -1,30 +1,64 @@
-# AWS Highly Available Moodle Learning Management System
+# AWS High Availability Moodle Learning Management System
 
-## Project Overview
-This project focuses on deploying a Moodle Learning Management System (LMS) on Amazon Web Services (AWS) using a highly available and scalable architecture.
+## 📌 Project Overview
 
-## Project Objectives
-- Host a Moodle web application on AWS.
-- Implement high availability using multiple Availability Zones.
-- Configure load balancing and Auto Scaling.
-- Use shared storage and database services.
-- Understand AWS networking and security.
-- Integrate Terraform and GitHub for infrastructure management.
+This project demonstrates the design and implementation of a scalable and highly available Moodle Learning Management System (LMS) infrastructure using Amazon Web Services (AWS).
 
-## AWS Services
-- Amazon EC2
+The project focuses on AWS networking, compute, database, storage, load balancing, and security services.
+
+## 🎯 Project Objectives
+
+- Build a cloud infrastructure using Amazon VPC.
+- Configure public and private subnets.
+- Implement network security using Security Groups.
+- Understand high availability and scalability.
+- Configure database and shared storage services.
+- Gain hands-on experience with AWS infrastructure.
+
+## ☁️ AWS Services Used
+
 - Amazon VPC
+- Public and Private Subnets
+- Internet Gateway
+- NAT Gateway
+- Amazon EC2
 - Application Load Balancer
 - Auto Scaling
+- Amazon RDS MySQL
 - Amazon EFS
-- Amazon RDS / Aurora
 - Amazon ElastiCache
-- Amazon Route 53
-- Amazon CloudFront
 - AWS IAM
+- AWS Certificate Manager
 
-## Project Status
-In Progress – AWS infrastructure design and implementation.
+## 🏗️ Architecture
 
-## Author
-Cloud Computing and DevOps Project
+The infrastructure is designed using a VPC with public and private subnets across Availability Zones.
+
+Public-facing components handle incoming traffic, while application and database resources are placed in private subnets for better security.
+
+## 🔐 Security Implementation
+
+- Configured Security Groups.
+- Restricted database access.
+- Separated application and database networking.
+- Used private subnets for internal resources.
+
+## 🛠️ Implementation
+
+The AWS infrastructure was created and configured using the AWS Management Console.
+
+## 📚 Learning Outcomes
+
+- Practical understanding of AWS cloud infrastructure.
+- Hands-on experience with VPC and networking.
+- Understanding of load balancing and Auto Scaling.
+- Database and shared storage configuration.
+- Cloud security and resource management.
+
+## 📊 Project Status
+
+AWS infrastructure implementation completed.
+
+## 👨‍💻 Author
+
+BCA Graduate | Cloud Computing & DevOps Learner
