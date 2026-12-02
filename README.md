@@ -40,4 +40,4 @@ CloudFront with WAF, Terraform, Aurora, CI/CD
 ## Repository structure
 - `docs/` architecture diagram
 - `screenshots/` proof of each step
-- `scripts/` commands used to set up the servers (no passwords)
+
