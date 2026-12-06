@@ -38,6 +38,8 @@ Terminated one server while using the site. The site stayed up, the login sessio
 CloudFront with WAF, Terraform, Aurora, CI/CD
 
 ## Repository structure
-- `docs/` architecture diagram
-- `screenshots/` proof of each step
+
+- `README.md` - Project overview and documentation
+- `Screenshots/` - AWS console screenshots showing project implementation
+- `docs/` - Project documentation and architecture details
 
