@@ -26,13 +26,7 @@ Terminated one server while using the site. The site stayed up, the login sessio
 
 ## Problems I faced and fixes
 - Ubuntu 26.04 comes with PHP 8.5, which Moodle 4.5 does not support. I used Ubuntu 24.04 (PHP 8.3).
-- CloudFront was blocked by AWS new-account verification, so the load balancer is the entry point.
 - Moodle generated `http://` links behind HTTPS. Setting the base URL correctly in `config.php` is a known improvement.
-
-## Differences from the reference design
-- RDS MySQL instead of Aurora, to reduce cost
-- A single NAT Gateway, to reduce cost
-- CloudFront was not used
 
 ## Future improvements
 CloudFront with WAF, Terraform, Aurora, CI/CD
