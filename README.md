@@ -36,4 +36,6 @@ CloudFront with WAF, Terraform, Aurora, CI/CD
 - `README.md` - Project overview and documentation
 - `Screenshots/` - AWS console screenshots showing project implementation
 - `docs/` - Project documentation and architecture details
+## Architecture Diagram
 
+![AWS Moodle Architecture](docs/architecture.png)
